@@ -18,6 +18,7 @@ import {
   Star,
   Tags,
   TicketPercent,
+  Users,
   type LucideIcon
 } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
@@ -54,6 +55,7 @@ interface NavItem {
   labelKey:
     | "overview"
     | "orders"
+    | "customers"
     | "products"
     | "categories"
     | "colors"
@@ -93,6 +95,12 @@ const navGroups: NavGroup[] = [
         labelKey: "orders",
         icon: ShoppingBag,
         permission: PERMISSIONS.ORDERS_MANAGE
+      },
+      {
+        href: "/admin/customers",
+        labelKey: "customers",
+        icon: Users,
+        permission: PERMISSIONS.ADMINS_MANAGE
       }
     ]
   },

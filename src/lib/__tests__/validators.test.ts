@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  adminChangeOwnPasswordSchema,
   adminProductSchema,
+  adminResetCustomerPasswordSchema,
   addToCartSchema,
   checkoutSchema,
   loginSchema,
@@ -203,6 +205,38 @@ describe("validators", () => {
     expect(() =>
       newsletterSubscribeSchema.parse({
         email: "not-an-email"
+      })
+    ).toThrow();
+  });
+
+  it("validates admin customer password reset and self password change schemas", () => {
+    const customerReset = adminResetCustomerPasswordSchema.parse({
+      userId: "clzzzzzz00001usr",
+      password: "NewPassword123!",
+      confirmPassword: "NewPassword123!"
+    });
+    expect(customerReset.userId).toBe("clzzzzzz00001usr");
+
+    expect(() =>
+      adminResetCustomerPasswordSchema.parse({
+        userId: "clzzzzzz00001usr",
+        password: "NewPassword123!",
+        confirmPassword: "MismatchPassword"
+      })
+    ).toThrow();
+
+    const adminChange = adminChangeOwnPasswordSchema.parse({
+      currentPassword: "OldPassword123!",
+      newPassword: "NewStrongPassword123!",
+      confirmPassword: "NewStrongPassword123!"
+    });
+    expect(adminChange.newPassword).toBe("NewStrongPassword123!");
+
+    expect(() =>
+      adminChangeOwnPasswordSchema.parse({
+        currentPassword: "",
+        newPassword: "NewStrongPassword123!",
+        confirmPassword: "NewStrongPassword123!"
       })
     ).toThrow();
   });

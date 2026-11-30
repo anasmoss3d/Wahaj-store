@@ -18,6 +18,7 @@ export const adminEn = {
     },
     overview: "Overview",
     orders: "Orders",
+    customers: "Customers",
     products: "Products",
     newProduct: "New product",
     newShort: "New",
@@ -478,6 +479,44 @@ export const adminEn = {
       brandPaletteLabel: "Theme Swatches",
       readyLabel: "Configured",
       missingLabel: "Not set"
+    },
+    adminPassword: {
+      title: "Admin Password",
+      subtitle: "Update the password for your currently signed-in administrator account.",
+      currentPassword: "Current password",
+      newPassword: "New password",
+      confirmPassword: "Confirm new password",
+      submitLabel: "Update admin password",
+      showPassword: "Show password",
+      hidePassword: "Hide password"
+    }
+  },
+  customers: {
+    kicker: "Account Support",
+    title: "Customers & Passwords",
+    subtitle: "Pick any customer account and set a new password requested via WhatsApp.",
+    searchLabel: "Search customer",
+    searchPlaceholder: "Search by name, phone, or email...",
+    selectCustomerLabel: "Customer account",
+    selectCustomerPlaceholder: "Select a customer from the list below...",
+    selectedCustomerTitle: "Selected account",
+    newPasswordLabel: "New password",
+    confirmPasswordLabel: "Confirm new password",
+    passwordHint: "Between 8 and 72 characters. Previous customer sessions will be signed out.",
+    showPassword: "Show password",
+    hidePassword: "Hide password",
+    updateSubmit: "Update customer password",
+    empty: "No customer accounts yet.",
+    noMatches: "No customers match your search.",
+    ordersCountLabel: "orders",
+    statusActive: "Active",
+    statusDisabled: "Disabled",
+    chooseButton: "Select",
+    selectedBadge: "Selected",
+    insights: {
+      totalCustomers: "Total Customers",
+      activeAccounts: "Active Accounts",
+      withOrders: "With Orders"
     }
   },
   forbidden: {
@@ -506,6 +545,7 @@ export const adminAr: AdminDictionary = {
     },
     overview: "نظرة عامة",
     orders: "الطلبات",
+    customers: "العملاء",
     products: "المنتجات",
     newProduct: "منتج جديد",
     newShort: "جديد",
@@ -966,6 +1006,44 @@ export const adminAr: AdminDictionary = {
       brandPaletteLabel: "ألوان الهوية",
       readyLabel: "مضبوط",
       missingLabel: "غير مضبوط"
+    },
+    adminPassword: {
+      title: "كلمة مرور الأدمن",
+      subtitle: "تغيير كلمة المرور الخاصة بحساب الإدارة المسجل دخوله حالياً.",
+      currentPassword: "كلمة المرور الحالية",
+      newPassword: "كلمة المرور الجديدة",
+      confirmPassword: "تأكيد كلمة المرور الجديدة",
+      submitLabel: "تحديث كلمة مرور الأدمن",
+      showPassword: "إظهار كلمة المرور",
+      hidePassword: "إخفاء كلمة المرور"
+    }
+  },
+  customers: {
+    kicker: "دعم الحسابات",
+    title: "العملاء وكلمات المرور",
+    subtitle: "اختر حساب العميل واكتب كلمة المرور الجديدة التي طلبها عبر واتساب.",
+    searchLabel: "ابحث عن عميل",
+    searchPlaceholder: "ابحث بالاسم أو رقم الهاتف أو البريد الإلكتروني...",
+    selectCustomerLabel: "حساب العميل",
+    selectCustomerPlaceholder: "اختر عميلاً من القائمة...",
+    selectedCustomerTitle: "الحساب المحدد",
+    newPasswordLabel: "كلمة المرور الجديدة",
+    confirmPasswordLabel: "تأكيد كلمة المرور الجديدة",
+    passwordHint: "من 8 إلى 72 حرفاً. سيتم تسجيل خروج الجلسات القديمة للعميل.",
+    showPassword: "إظهار كلمة المرور",
+    hidePassword: "إخفاء كلمة المرور",
+    updateSubmit: "تحديث كلمة مرور العميل",
+    empty: "لا توجد حسابات عملاء بعد.",
+    noMatches: "لا يوجد عملاء مطابقون لبحثك.",
+    ordersCountLabel: "طلبات",
+    statusActive: "نشط",
+    statusDisabled: "معطل",
+    chooseButton: "اختيار",
+    selectedBadge: "محدد",
+    insights: {
+      totalCustomers: "إجمالي العملاء",
+      activeAccounts: "الحسابات النشطة",
+      withOrders: "لديهم طلبات"
     }
   },
   forbidden: {

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { isCustomColorName, pickLocalized } from "@/lib/dictionary";
-import { asciiSlug, SKU_SUGGESTED, skuStem, suggestedProductSku, suggestProductSlug } from "@/lib/utils";
+import {
+  asciiSlug,
+  buildWhatsAppPasswordResetUrl,
+  PASSWORD_RESET_WHATSAPP_NUMBER,
+  SKU_SUGGESTED,
+  skuStem,
+  suggestedProductSku,
+  suggestProductSlug
+} from "@/lib/utils";
 
 describe("asciiSlug", () => {
   it("keeps Latin letters, numbers, and separators", () => {
@@ -78,5 +86,24 @@ describe("bilingual localization helpers", () => {
     expect(isCustomColorName("لون مخصص", "Custom Color")).toBe(true);
     expect(isCustomColorName("لون مخصص", null)).toBe(true);
     expect(isCustomColorName("أبيض دافئ", "Warm White")).toBe(false);
+  });
+});
+
+describe("buildWhatsAppPasswordResetUrl", () => {
+  it("targets the store support WhatsApp number with an encoded reset request", () => {
+    const arUrl = buildWhatsAppPasswordResetUrl({
+      identifier: "01012345678",
+      locale: "ar"
+    });
+    expect(arUrl.startsWith(`https://wa.me/${PASSWORD_RESET_WHATSAPP_NUMBER}?text=`)).toBe(true);
+    expect(decodeURIComponent(arUrl)).toContain("01012345678");
+    expect(decodeURIComponent(arUrl)).toContain("تغيير كلمة المرور");
+
+    const enUrl = buildWhatsAppPasswordResetUrl({
+      identifier: "",
+      locale: "en"
+    });
+    expect(enUrl.startsWith(`https://wa.me/${PASSWORD_RESET_WHATSAPP_NUMBER}?text=`)).toBe(true);
+    expect(decodeURIComponent(enUrl)).toContain("reset my Wahaj account password");
   });
 });

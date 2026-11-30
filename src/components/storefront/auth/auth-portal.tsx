@@ -43,6 +43,7 @@ export function AuthPortal({
   safeNext = null,
   resetSuccess = false,
   resetToken = "",
+  emailResetEnabled = false,
   unifiedPath = false
 }: {
   initialMode?: AuthMode;
@@ -51,9 +52,11 @@ export function AuthPortal({
   safeNext?: string | null;
   resetSuccess?: boolean;
   resetToken?: string;
+  emailResetEnabled?: boolean;
   unifiedPath?: boolean;
 }) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [lastIdentifier, setLastIdentifier] = useState("");
 
   function switchMode(nextMode: AuthMode) {
     if (nextMode === mode) return;
@@ -111,6 +114,7 @@ export function AuthPortal({
           locale={locale}
           safeNext={safeNext}
           resetSuccess={resetSuccess}
+          onIdentifierChange={setLastIdentifier}
           onSwitchToRegister={() => switchMode("register")}
           onSwitchToReset={() => switchMode("reset")}
         />
@@ -128,6 +132,8 @@ export function AuthPortal({
           labels={labels}
           locale={locale}
           initialToken={resetToken}
+          defaultIdentifier={lastIdentifier}
+          emailResetEnabled={emailResetEnabled}
           onSwitchToLogin={() => switchMode("login")}
         />
       )}

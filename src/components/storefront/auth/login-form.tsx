@@ -20,6 +20,7 @@ type LoginFormProps = Omit<React.ComponentProps<"form">, "action"> & {
   locale: Locale;
   safeNext?: string | null;
   resetSuccess?: boolean;
+  onIdentifierChange?: (value: string) => void;
   onSwitchToRegister?: () => void;
   onSwitchToReset?: () => void;
 };
@@ -30,6 +31,7 @@ export function LoginForm({
   locale,
   safeNext,
   resetSuccess = false,
+  onIdentifierChange,
   onSwitchToRegister,
   onSwitchToReset,
   ...props
@@ -83,6 +85,7 @@ export function LoginForm({
             dir="ltr"
             placeholder="you@example.com / 01012345678"
             className="w-full"
+            onChange={(event) => onIdentifierChange?.(event.target.value)}
             required
           />
         </Field>

@@ -1,9 +1,14 @@
-import { Banknote, Gift, MapPin, Truck } from "lucide-react";
-import { updateSettingsAction, upsertShippingRateAction } from "@/app/actions/admin";
+import { Banknote, Gift, KeyRound, MapPin, Truck } from "lucide-react";
+import {
+  changeOwnAdminPasswordAction,
+  updateSettingsAction,
+  upsertShippingRateAction
+} from "@/app/actions/admin";
 import { ActionForm } from "@/components/admin/action-form";
 import { HorizontalBarCard, KpiGrid } from "@/components/admin/admin-insights";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { QrImageField } from "@/components/admin/qr-image-field";
+import { PasswordInput } from "@/components/storefront/auth/password-input";
 import { Field, Input } from "@/components/ui/input";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -237,6 +242,56 @@ export default async function SettingsPage() {
                 name="telegramChatId"
                 dir="ltr"
                 placeholder="e.g. 123456789"
+              />
+            </Field>
+          </ActionForm>
+
+          <ActionForm
+            action={changeOwnAdminPasswordAction}
+            submitLabel={s.adminPassword.submitLabel}
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F5] border border-[#EDE8E0] text-[#B85A2D]">
+                <KeyRound size={15} aria-hidden />
+              </span>
+              <div>
+                <h2 className="font-editorial text-lg font-bold text-[#1C1917]">
+                  {s.adminPassword.title}
+                </h2>
+                <p className="text-xs text-[#665E57] font-light">
+                  {s.adminPassword.subtitle}
+                </p>
+              </div>
+            </div>
+            <Field label={s.adminPassword.currentPassword}>
+              <PasswordInput
+                name="currentPassword"
+                autoComplete="current-password"
+                showLabel={s.adminPassword.showPassword}
+                hideLabel={s.adminPassword.hidePassword}
+                required
+              />
+            </Field>
+            <Field label={s.adminPassword.newPassword}>
+              <PasswordInput
+                name="newPassword"
+                autoComplete="new-password"
+                minLength={8}
+                maxLength={72}
+                showLabel={s.adminPassword.showPassword}
+                hideLabel={s.adminPassword.hidePassword}
+                required
+              />
+            </Field>
+            <Field label={s.adminPassword.confirmPassword}>
+              <PasswordInput
+                name="confirmPassword"
+                autoComplete="new-password"
+                minLength={8}
+                maxLength={72}
+                showLabel={s.adminPassword.showPassword}
+                hideLabel={s.adminPassword.hidePassword}
+                required
               />
             </Field>
           </ActionForm>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AuthPortal } from "@/components/storefront/auth/auth-portal";
 import { getDictionary, getLocale } from "@/lib/i18n";
+import { isPublicResetEmailReady } from "@/lib/mail";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,7 @@ export default async function ResetPasswordPage({
       labels={dict}
       locale={locale}
       resetToken={typeof token === "string" ? token : ""}
+      emailResetEnabled={isPublicResetEmailReady()}
     />
   );
 }

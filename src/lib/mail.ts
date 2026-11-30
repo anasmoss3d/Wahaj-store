@@ -5,6 +5,18 @@ export function isPasswordResetEmailConfigured() {
   return Boolean(process.env.RESEND_API_KEY?.trim() && process.env.EMAIL_FROM?.trim());
 }
 
+export function isResendSandboxSender(from: string | undefined) {
+  const normalized = (from ?? "").trim().toLowerCase();
+  return normalized.includes("@resend.dev");
+}
+
+export function isPublicResetEmailReady() {
+  return (
+    isPasswordResetEmailConfigured() &&
+    !isResendSandboxSender(process.env.EMAIL_FROM)
+  );
+}
+
 export function isLocalDevResetAllowed() {
   return process.env.NODE_ENV === "development" && !process.env.VERCEL;
 }

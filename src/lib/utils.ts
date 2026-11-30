@@ -78,3 +78,26 @@ export function absoluteUrl(path = "") {
   }
   return new URL(path.startsWith("/") ? path : `/${path}`, appUrl).toString();
 }
+
+export const PASSWORD_RESET_WHATSAPP_NUMBER = "201205533212";
+
+/** Builds a pre-filled WhatsApp support link for manual password resets. */
+export function buildWhatsAppPasswordResetUrl(input: {
+  identifier?: string;
+  locale: "ar" | "en";
+}) {
+  const trimmed = input.identifier?.trim() ?? "";
+  const isArabic = input.locale === "ar";
+  const lines = isArabic
+    ? [
+        "مرحباً، أريد تغيير كلمة المرور لحسابي في متجر وهج.",
+        ...(trimmed ? [`البريد الإلكتروني أو رقم الهاتف: ${trimmed}`] : []),
+        "ممكن تحديد كلمة المرور الجديدة لي؟"
+      ]
+    : [
+        "Hello, I would like to reset my Wahaj account password.",
+        ...(trimmed ? [`Email or phone: ${trimmed}`] : []),
+        "Could you please help me set a new password?"
+      ];
+  return `https://wa.me/${PASSWORD_RESET_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { MessageCircle } from "lucide-react";
 import {
   requestPasswordResetAction,
   resetPasswordAction
@@ -16,12 +17,14 @@ import {
 import { FormMessage, SubmitButton } from "@/components/ui/form-message";
 import { Input } from "@/components/ui/input";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
+import { buildWhatsAppPasswordResetUrl, cn } from "@/lib/utils";
 
 type ResetPasswordFormProps = {
   labels: Dictionary;
   locale: Locale;
   initialToken?: string;
+  defaultIdentifier?: string;
+  emailResetEnabled?: boolean;
   onSwitchToLogin?: () => void;
 };
 
@@ -29,9 +32,12 @@ export function ResetPasswordForm({
   labels,
   locale,
   initialToken = "",
+  defaultIdentifier = "",
+  emailResetEnabled = false,
   onSwitchToLogin
 }: ResetPasswordFormProps) {
   const [token] = useState(initialToken.trim());
+  const [identifier, setIdentifier] = useState(defaultIdentifier);
   const [requestState, requestAction] = useActionState(requestPasswordResetAction, {});
   const [confirmState, confirmAction] = useActionState(resetPasswordAction, {});
   const isArabic = locale === "ar";
@@ -117,6 +123,74 @@ export function ResetPasswordForm({
           </FieldDescription>
         </FieldGroup>
       </form>
+    );
+  }
+
+  if (!emailResetEnabled) {
+    const whatsappHref = buildWhatsAppPasswordResetUrl({ identifier, locale });
+    return (
+      <div className="flex flex-col gap-5">
+        <FieldGroup>
+          <div className="flex flex-col items-center gap-1.5 text-center">
+            <h1
+              className={cn(
+                "font-editorial text-3xl sm:text-4xl font-black text-[#1C1917]",
+                isArabic ? "" : "tracking-tight"
+              )}
+            >
+              {labels.resetPasswordWhatsappTitle}
+            </h1>
+            <p className="text-sm text-balance font-light leading-relaxed text-[#665E57]">
+              {labels.resetPasswordWhatsappSubtitle}
+            </p>
+          </div>
+
+          <Field>
+            <FieldLabel htmlFor="reset-whatsapp-identifier">
+              {labels.emailOrPhone}
+            </FieldLabel>
+            <Input
+              id="reset-whatsapp-identifier"
+              type="text"
+              inputMode="email"
+              dir="ltr"
+              value={identifier}
+              onChange={(event) => setIdentifier(event.target.value)}
+              placeholder="you@example.com / 01012345678"
+              className="w-full"
+            />
+            <FieldDescription>{labels.resetPasswordWhatsappHint}</FieldDescription>
+          </Field>
+
+          <Field>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#2F463B] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#23372E]"
+            >
+              <MessageCircle size={18} aria-hidden />
+              <span>{labels.resetPasswordWhatsappButton}</span>
+            </a>
+          </Field>
+
+          <FieldSeparator />
+
+          <FieldDescription className="text-center">
+            <a
+              href="/auth/login"
+              onClick={(event) => {
+                if (!onSwitchToLogin) return;
+                event.preventDefault();
+                onSwitchToLogin();
+              }}
+              className="font-semibold text-[#B85A2D] underline-offset-4 hover:underline"
+            >
+              {labels.backToLogin}
+            </a>
+          </FieldDescription>
+        </FieldGroup>
+      </div>
     );
   }
 

@@ -72,6 +72,28 @@ export const resetPasswordConfirmSchema = z
     path: ["confirmPassword"]
   });
 
+export const adminResetCustomerPasswordSchema = z
+  .object({
+    userId: idSchema,
+    password: strongPasswordSchema,
+    confirmPassword: z.string().min(1).max(200)
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"]
+  });
+
+export const adminChangeOwnPasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Current password is required.").max(200),
+    newPassword: strongPasswordSchema,
+    confirmPassword: z.string().min(1).max(200)
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"]
+  });
+
 export const addToCartSchema = z.object({
   productId: idSchema,
   productColorId: z

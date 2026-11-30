@@ -159,6 +159,12 @@ export const en = {
   forgotPassword: "Forgot password?",
   resetPasswordTitle: "Reset password",
   resetPasswordSubtitle: "Enter your account email and we will send you a single-use reset link.",
+  resetPasswordWhatsappTitle: "Reset password via WhatsApp",
+  resetPasswordWhatsappSubtitle:
+    "Enter your registered phone or email (optional) and message us on WhatsApp to set a new password right away.",
+  resetPasswordWhatsappButton: "Message us on WhatsApp",
+  resetPasswordWhatsappHint:
+    "Send us the new password you would like on WhatsApp and we will update your account immediately.",
   resetPasswordNewTitle: "Set a new password",
   resetPasswordNewSubtitle: "Choose a strong password for your Wahaj account.",
   sendResetLink: "Send reset link",
@@ -479,6 +485,12 @@ export const ar: Dictionary = {
   forgotPassword: "نسيت كلمة المرور؟",
   resetPasswordTitle: "إعادة تعيين كلمة المرور",
   resetPasswordSubtitle: "أدخل بريدك الإلكتروني وسنرسل لك رابطاً لمرة واحدة لإعادة تعيين كلمة المرور.",
+  resetPasswordWhatsappTitle: "تغيير كلمة المرور عبر واتساب",
+  resetPasswordWhatsappSubtitle:
+    "أدخل رقم هاتفك أو بريدك الإلكتروني المسجل (اختياري) وتواصل معنا على واتساب لتعيين كلمة مرور جديدة لحسابك فوراً.",
+  resetPasswordWhatsappButton: "تواصل عبر واتساب لتغيير كلمة المرور",
+  resetPasswordWhatsappHint:
+    "أرسل لنا كلمة المرور الجديدة التي تريدها على واتساب وسنحدّث حسابك فوراً.",
   resetPasswordNewTitle: "تعيين كلمة مرور جديدة",
   resetPasswordNewSubtitle: "اختر كلمة مرور قوية لحسابك في وهج.",
   sendResetLink: "إرسال رابط إعادة التعيين",

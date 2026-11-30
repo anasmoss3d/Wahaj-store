@@ -3,7 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionState } from "@/app/actions/auth";
-import { requireAdminApi } from "@/lib/auth";
+import { writeAuditLog } from "@/lib/audit";
+import {
+  createAdminSession,
+  hashPassword,
+  requireAdminApi,
+  verifyPassword
+} from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { safeErrorMessage } from "@/lib/errors";
 import { getLocale } from "@/lib/i18n";
@@ -18,6 +24,8 @@ import { assertSameOrigin } from "@/lib/security";
 import { upsertStoreSettings } from "@/lib/settings";
 import {
   addonInputSchema,
+  adminChangeOwnPasswordSchema,
+  adminResetCustomerPasswordSchema,
   categoryInputSchema,
   colorInputSchema,
   couponInputSchema,
@@ -877,6 +885,121 @@ export async function deleteOrderAction(
     return await adminError(
       error,
       await msg("تعذر حذف الطلب.", "Could not delete order.")
+    );
+  }
+}
+
+export async function resetCustomerPasswordByAdminAction(
+  _state: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  try {
+    await assertSameOrigin();
+    const admin = await requireAdminApi(PERMISSIONS.ADMINS_MANAGE);
+    const parsed = adminResetCustomerPasswordSchema.parse({
+      userId: value(formData, "userId"),
+      password: value(formData, "password"),
+      confirmPassword: value(formData, "confirmPassword")
+    });
+
+    const user = await prisma.user.findUnique({
+      where: { id: parsed.userId },
+      select: { id: true, name: true }
+    });
+    if (!user) {
+      return {
+        error: await msg("حساب العميل غير موجود.", "Customer account not found.")
+      };
+    }
+
+    const passwordHash = await hashPassword(parsed.password);
+
+    await prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: user.id },
+        data: { passwordHash }
+      });
+      await tx.customerSession.deleteMany({
+        where: { userId: user.id }
+      });
+      await tx.passwordResetToken.deleteMany({
+        where: { userId: user.id }
+      });
+    });
+
+    await writeAuditLog({
+      adminUserId: admin.id,
+      action: "CUSTOMER_PASSWORD_RESET_BY_ADMIN",
+      entityType: "User",
+      entityId: user.id
+    });
+
+    revalidatePath("/admin/customers");
+    return {
+      success: await msg(
+        `تم تحديث كلمة المرور لحساب ${user.name} بنجاح.`,
+        `Password updated for ${user.name}.`
+      )
+    };
+  } catch (error) {
+    return await adminError(
+      error,
+      await msg("تعذر تحديث كلمة مرور العميل.", "Could not update customer password.")
+    );
+  }
+}
+
+export async function changeOwnAdminPasswordAction(
+  _state: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  try {
+    await assertSameOrigin();
+    const admin = await requireAdminApi();
+    const parsed = adminChangeOwnPasswordSchema.parse({
+      currentPassword: value(formData, "currentPassword"),
+      newPassword: value(formData, "newPassword"),
+      confirmPassword: value(formData, "confirmPassword")
+    });
+
+    const valid = await verifyPassword(parsed.currentPassword, admin.passwordHash);
+    if (!valid) {
+      return {
+        error: await msg("كلمة المرور الحالية غير صحيحة.", "Current password is incorrect.")
+      };
+    }
+
+    const passwordHash = await hashPassword(parsed.newPassword);
+
+    await prisma.$transaction(async (tx) => {
+      await tx.adminUser.update({
+        where: { id: admin.id },
+        data: { passwordHash }
+      });
+      await tx.adminSession.deleteMany({
+        where: { adminUserId: admin.id }
+      });
+    });
+
+    await createAdminSession(admin.id);
+    await writeAuditLog({
+      adminUserId: admin.id,
+      action: "ADMIN_PASSWORD_CHANGED",
+      entityType: "AdminUser",
+      entityId: admin.id
+    });
+
+    revalidatePath("/admin/settings");
+    return {
+      success: await msg(
+        "تم تغيير كلمة مرور الإدارة بنجاح.",
+        "Admin password updated."
+      )
+    };
+  } catch (error) {
+    return await adminError(
+      error,
+      await msg("تعذر تغيير كلمة مرور الإدارة.", "Could not change admin password.")
     );
   }
 }

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { AuthPortal } from "@/components/storefront/auth/auth-portal";
 import { getCurrentAdmin, getCurrentUser } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/lib/i18n";
+import { isPublicResetEmailReady } from "@/lib/mail";
 import { sanitizeNextPath, sanitizeNextQueryParam } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
@@ -43,6 +44,7 @@ export default async function LoginPage({
       locale={locale}
       safeNext={safeNext}
       resetSuccess={reset === "1"}
+      emailResetEnabled={isPublicResetEmailReady()}
     />
   );
 }
