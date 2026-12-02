@@ -73,8 +73,8 @@ export const metadata: Metadata = {
   description: "Handmade soy candles & luxury home pieces. Natural soy wax, cotton wicks, and rich botanical scents.",
   metadataBase: new URL(process.env.APP_URL || "http://localhost:3000"),
   icons: {
-    icon: "/brand/wahaj-logo.jpg",
-    apple: "/brand/wahaj-logo.jpg"
+    icon: "/brand/wahaj-logo.jpg?v=2",
+    apple: "/brand/wahaj-logo.jpg?v=2"
   },
   openGraph: {
     title: "Wahaj | Handmade Soy Candles & Decor",
