@@ -57,7 +57,7 @@ export function NavbarShell({
   return (
     <>
       {/* Static flow spacer prevents layout jump when navbar floats on scroll */}
-      <div aria-hidden className="h-[62px] sm:h-[66px] w-full" />
+      <div aria-hidden className="h-[74px] sm:h-[82px] w-full" />
 
       <header
         className={`fixed top-0 inset-x-0 z-40 pointer-events-none transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -73,7 +73,7 @@ export function NavbarShell({
         >
           <div
             className={`mx-auto flex max-w-7xl items-center justify-between gap-3 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              scrolled ? "px-3 py-2 sm:px-5" : "px-4 py-3 sm:px-6"
+              scrolled ? "px-3 py-1.5 sm:px-5" : "px-4 py-2 sm:px-6 sm:py-2.5"
             }`}
           >
             {/* Logo Only (No text beside it) + Mobile Drawer Trigger */}
@@ -91,13 +91,19 @@ export function NavbarShell({
                 aria-label={dict.storeNameFull || "Wahaj"}
                 className="group inline-flex shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B85A2D]/30"
               >
-                <span className="relative block h-9 w-9 sm:h-10 sm:w-10 overflow-hidden rounded-full border border-[#DFD7CB] shadow-sm transition-transform duration-300 group-hover:scale-105">
+                <span
+                  className={`relative block overflow-hidden rounded-full border border-[#DFD7CB] shadow-sm transition-all duration-300 group-hover:scale-105 ${
+                    scrolled
+                      ? "h-11 w-11 sm:h-12 sm:w-12"
+                      : "h-12 w-12 sm:h-14 sm:w-14"
+                  }`}
+                >
                   <Image
                     alt="Wahaj"
-                    className="object-cover"
+                    className="object-cover scale-[1.06]"
                     fill
                     priority
-                    sizes="40px"
+                    sizes="64px"
                     src="/brand/wahaj-logo.jpg"
                   />
                 </span>

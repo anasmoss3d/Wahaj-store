@@ -25,13 +25,13 @@ export default async function AuthLayout({
               aria-label={dict.storeNameFull}
               className="group inline-flex shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B85A2D]/30"
             >
-              <span className="relative block h-10 w-10 overflow-hidden rounded-full border border-[#DFD7CB] shadow-sm transition-transform duration-300 group-hover:scale-105">
+              <span className="relative block h-14 w-14 sm:h-16 sm:w-16 overflow-hidden rounded-full border border-[#DFD7CB] shadow-sm transition-transform duration-300 group-hover:scale-105">
                 <Image
                   alt="Wahaj"
                   src="/brand/wahaj-logo.jpg"
                   fill
-                  sizes="40px"
-                  className="object-cover"
+                  sizes="64px"
+                  className="object-cover scale-[1.06]"
                 />
               </span>
             </Link>

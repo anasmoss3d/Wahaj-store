@@ -115,13 +115,13 @@ export async function StorefrontFooter() {
               aria-label={dict.storeNameFull || "Wahaj"}
               className="group inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A776]/50"
             >
-              <span className="relative block h-11 w-11 overflow-hidden rounded-full border border-white/20 shadow-sm transition-transform duration-300 group-hover:scale-105">
+              <span className="relative block h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-full border border-white/25 shadow-sm transition-transform duration-300 group-hover:scale-105">
                 <Image
                   alt="Wahaj"
                   src="/brand/wahaj-logo.jpg"
                   fill
-                  sizes="44px"
-                  className="object-cover"
+                  sizes="80px"
+                  className="object-cover scale-[1.06]"
                 />
               </span>
             </Link>

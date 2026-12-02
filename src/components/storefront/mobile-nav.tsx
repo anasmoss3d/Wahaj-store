@@ -88,10 +88,10 @@ export function MobileNav({
             <div className="flex items-center gap-3">
               <Image
                 alt="Wahaj logo"
-                className="h-10 w-10 rounded-full border border-[#DFD7CB] object-cover shadow-sm"
-                height={80}
+                className="h-14 w-14 shrink-0 rounded-full border border-[#DFD7CB] object-cover scale-[1.06] shadow-sm"
+                height={112}
                 src="/brand/wahaj-logo.jpg"
-                width={80}
+                width={112}
               />
               <div className="text-start">
                 <SheetTitle className="font-editorial text-lg font-bold text-[#1C1917]">

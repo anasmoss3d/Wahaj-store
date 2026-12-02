@@ -230,10 +230,10 @@ export function AppSidebar({
             >
               <Image
                 alt={dict.brand.name}
-                className="size-8 shrink-0 rounded-full border border-[#DFD7CB] object-cover shadow-sm"
-                height={64}
+                className="size-10 group-data-[collapsible=icon]:size-8 shrink-0 rounded-full border border-[#DFD7CB] object-cover scale-[1.06] shadow-sm"
+                height={80}
                 src="/brand/wahaj-logo.jpg"
-                width={64}
+                width={80}
               />
               <div className="grid flex-1 text-start leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="truncate font-editorial text-base font-black text-[#1C1917]">
