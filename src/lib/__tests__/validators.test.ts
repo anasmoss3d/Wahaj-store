@@ -5,6 +5,7 @@ import {
   adminResetCustomerPasswordSchema,
   addToCartSchema,
   checkoutSchema,
+  customerChangePasswordSchema,
   loginSchema,
   newsletterSubscribeSchema,
   orderStatusInputSchema,
@@ -239,5 +240,13 @@ describe("validators", () => {
         confirmPassword: "NewStrongPassword123!"
       })
     ).toThrow();
+
+    expect(
+      customerChangePasswordSchema.parse({
+        currentPassword: "OldPassword123!",
+        newPassword: "NewStrongPassword123!",
+        confirmPassword: "NewStrongPassword123!"
+      }).newPassword
+    ).toBe("NewStrongPassword123!");
   });
 });

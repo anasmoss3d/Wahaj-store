@@ -159,6 +159,7 @@ export const en = {
   forgotPassword: "Forgot password?",
   resetPasswordTitle: "Reset password",
   resetPasswordSubtitle: "Enter your account email and we will send you a single-use reset link.",
+  resetPasswordSpamHint: "Note: The reset email may arrive in your Spam / Junk folder.",
   resetPasswordWhatsappTitle: "Reset password via WhatsApp",
   resetPasswordWhatsappSubtitle:
     "Enter your registered phone or email (optional) and message us on WhatsApp to set a new password right away.",
@@ -171,6 +172,13 @@ export const en = {
   updatePassword: "Update password",
   resetSuccessBanner: "Your password has been updated. Please sign in with your new password.",
   backToLogin: "Back to sign in",
+  noEmailResetHint: "Didn't add an email to your account?",
+  contactWhatsappSupport: "Contact us on WhatsApp",
+  changePasswordTitle: "Change password",
+  changePasswordSubtitle: "Update your account password anytime.",
+  currentPassword: "Current password",
+  newPassword: "New password",
+  confirmNewPassword: "Confirm new password",
   signedInAsAdmin: "Signed in as Atelier Admin",
   adminAccountHint:
     "You are currently signed in with an administrator account. Open the studio dashboard or sign out to switch to a customer account.",
@@ -485,6 +493,7 @@ export const ar: Dictionary = {
   forgotPassword: "نسيت كلمة المرور؟",
   resetPasswordTitle: "إعادة تعيين كلمة المرور",
   resetPasswordSubtitle: "أدخل بريدك الإلكتروني وسنرسل لك رابطاً لمرة واحدة لإعادة تعيين كلمة المرور.",
+  resetPasswordSpamHint: "ملاحظة: قد تصلك الرسالة في مجلد الرسائل غير المرغوب فيها (Spam).",
   resetPasswordWhatsappTitle: "تغيير كلمة المرور عبر واتساب",
   resetPasswordWhatsappSubtitle:
     "أدخل رقم هاتفك أو بريدك الإلكتروني المسجل (اختياري) وتواصل معنا على واتساب لتعيين كلمة مرور جديدة لحسابك فوراً.",
@@ -497,6 +506,13 @@ export const ar: Dictionary = {
   updatePassword: "تحديث كلمة المرور",
   resetSuccessBanner: "تم تحديث كلمة المرور بنجاح. سجل الدخول بكلمة المرور الجديدة.",
   backToLogin: "العودة لتسجيل الدخول",
+  noEmailResetHint: "لم تسجل بريداً إلكترونياً في حسابك؟",
+  contactWhatsappSupport: "تواصل معنا عبر واتساب",
+  changePasswordTitle: "تغيير كلمة المرور",
+  changePasswordSubtitle: "يمكنك تحديث كلمة مرور حسابك في أي وقت.",
+  currentPassword: "كلمة المرور الحالية",
+  newPassword: "كلمة المرور الجديدة",
+  confirmNewPassword: "تأكيد كلمة المرور الجديدة",
   signedInAsAdmin: "مسجل الدخول كمسؤول المتجر",
   adminAccountHint:
     "أنت مسجل الدخول حالياً بحساب الإدارة. يمكنك فتح لوحة التحكم أو تسجيل الخروج للتبديل إلى حساب عميل.",

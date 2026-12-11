@@ -1,4 +1,5 @@
 import { logoutAction } from "@/app/actions/auth";
+import { ChangePasswordForm } from "@/components/storefront/account/change-password-form";
 import { StorefrontFooter } from "@/components/storefront/footer";
 import { StorefrontHeader } from "@/components/storefront/header";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -136,6 +137,10 @@ export default async function AccountPage() {
             ))}
             {!addresses.length ? <p className="text-sm text-[#78716C] font-light">{dict.noAddresses}</p> : null}
           </div>
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-[#E5DDD0] bg-white p-6 shadow-[0_16px_38px_-18px_rgba(28,25,23,0.08)]">
+          <ChangePasswordForm labels={dict} />
         </section>
       </main>
       <StorefrontFooter />

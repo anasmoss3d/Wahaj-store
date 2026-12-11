@@ -83,7 +83,7 @@ export const adminResetCustomerPasswordSchema = z
     path: ["confirmPassword"]
   });
 
-export const adminChangeOwnPasswordSchema = z
+export const changeOwnPasswordSchema = z
   .object({
     currentPassword: z.string().min(1, "Current password is required.").max(200),
     newPassword: strongPasswordSchema,
@@ -93,6 +93,9 @@ export const adminChangeOwnPasswordSchema = z
     message: "Passwords do not match.",
     path: ["confirmPassword"]
   });
+
+export const adminChangeOwnPasswordSchema = changeOwnPasswordSchema;
+export const customerChangePasswordSchema = changeOwnPasswordSchema;
 
 export const addToCartSchema = z.object({
   productId: idSchema,

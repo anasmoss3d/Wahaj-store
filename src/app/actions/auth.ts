@@ -1,6 +1,7 @@
 "use server";
 
 import { Prisma } from "@prisma/client";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { writeAuditLog } from "@/lib/audit";
@@ -11,6 +12,7 @@ import {
   destroyCustomerSession,
   DUMMY_PASSWORD_HASH,
   getCurrentAdmin,
+  getCurrentUser,
   hashPassword,
   verifyDummyPassword,
   verifyPassword
@@ -28,6 +30,7 @@ import {
 } from "@/lib/security";
 import { CART_COOKIE, clearSessionCookie, createToken, hashToken } from "@/lib/sessions";
 import {
+  customerChangePasswordSchema,
   loginSchema,
   normalizeEgyptianPhone,
   normalizeEmail,
@@ -55,13 +58,25 @@ function invalidLoginMessage(isArabic: boolean) {
 
 function genericResetRequestedMessage(isArabic: boolean) {
   return isArabic
-    ? "إذا كان البريد الإلكتروني مسجلاً لدينا، فستصلك رسالة تحتوي على رابط إعادة تعيين كلمة المرور."
-    : "If an account matches this email, a password reset link has been sent.";
+    ? "إذا كان البريد الإلكتروني مسجلاً لدينا، فستصلك رسالة تحتوي على رابط إعادة تعيين كلمة المرور. إذا لم تجدها في البريد الوارد، يرجى التحقق من مجلد الرسائل غير المرغوب فيها (Spam)."
+    : "If an account matches this email, a password reset link has been sent. If you don't see it in your inbox, please check your Spam or Junk folder.";
 }
 
 function resolveAppBaseUrl() {
-  const raw = (process.env.APP_URL || "http://localhost:3000").trim();
-  return raw.endsWith("/") ? raw.slice(0, -1) : raw;
+  const configured = process.env.APP_URL?.trim();
+  if (configured) {
+    return configured.endsWith("/") ? configured.slice(0, -1) : configured;
+  }
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    process.env.VERCEL_URL?.trim();
+  if (vercelHost) {
+    const normalized = vercelHost.startsWith("http")
+      ? vercelHost
+      : `https://${vercelHost}`;
+    return normalized.endsWith("/") ? normalized.slice(0, -1) : normalized;
+  }
+  return "http://localhost:3000";
 }
 
 async function authenticateByEmail(input: {
@@ -596,4 +611,83 @@ export async function resetPasswordAction(
   }
 
   redirect("/auth/login?reset=1");
+}
+
+export async function changeCustomerPasswordAction(
+  _state: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const locale = await getLocale();
+  const isArabic = locale === "ar";
+
+  try {
+    await assertSameOrigin();
+    const user = await getCurrentUser();
+    if (!user) {
+      return {
+        error: isArabic ? "يرجى تسجيل الدخول أولاً." : "Please sign in first."
+      };
+    }
+
+    const meta = await requestMetadata();
+    await Promise.all([
+      rateLimitAuth(`cust-pw:ip:${meta.ip ?? "unknown"}`, 10, LOGIN_RATE_WINDOW_MS),
+      rateLimitAuth(`cust-pw:usr:${user.id}`, 6, LOGIN_RATE_WINDOW_MS)
+    ]);
+
+    const parsed = customerChangePasswordSchema.parse({
+      currentPassword: formValue(formData, "currentPassword"),
+      newPassword: formValue(formData, "newPassword"),
+      confirmPassword: formValue(formData, "confirmPassword")
+    });
+
+    const valid = await verifyPassword(parsed.currentPassword, user.passwordHash);
+    if (!valid) {
+      return {
+        error: isArabic
+          ? "كلمة المرور الحالية غير صحيحة."
+          : "Current password is incorrect."
+      };
+    }
+
+    const passwordHash = await hashPassword(parsed.newPassword);
+
+    await prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: user.id },
+        data: { passwordHash }
+      });
+      await tx.customerSession.deleteMany({
+        where: { userId: user.id }
+      });
+      await tx.passwordResetToken.deleteMany({
+        where: { userId: user.id }
+      });
+    });
+
+    await createCustomerSession(user.id);
+    revalidatePath("/account");
+
+    return {
+      success: isArabic
+        ? "تم تغيير كلمة المرور بنجاح."
+        : "Your password has been updated."
+    };
+  } catch (error) {
+    if (error instanceof AppError) {
+      return { error: error.message };
+    }
+    if (error instanceof z.ZodError) {
+      return {
+        error:
+          error.issues[0]?.message ??
+          (isArabic ? "يرجى التحقق من البيانات المدخلة." : "Please check your details.")
+      };
+    }
+    return {
+      error: isArabic
+        ? "تعذر تغيير كلمة المرور. يرجى المحاولة مرة أخرى."
+        : "Could not update password. Please try again."
+    };
+  }
 }

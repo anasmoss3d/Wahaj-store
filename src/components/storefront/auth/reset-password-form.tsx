@@ -194,6 +194,12 @@ export function ResetPasswordForm({
     );
   }
 
+  const whatsappFallbackHref = buildWhatsAppPasswordResetUrl({
+    identifier: defaultIdentifier,
+    locale
+  });
+  const defaultEmail = defaultIdentifier.includes("@") ? defaultIdentifier.trim() : "";
+
   return (
     <form action={requestAction} className="flex flex-col gap-5">
       <FieldGroup>
@@ -221,10 +227,12 @@ export function ResetPasswordForm({
             type="email"
             autoComplete="email"
             dir="ltr"
+            defaultValue={defaultEmail}
             placeholder="you@example.com"
             className="w-full"
             required
           />
+          <FieldDescription>{labels.resetPasswordSpamHint}</FieldDescription>
         </Field>
 
         <Field>
@@ -235,19 +243,32 @@ export function ResetPasswordForm({
 
         <FieldSeparator />
 
-        <FieldDescription className="text-center">
-          <a
-            href="/auth/login"
-            onClick={(event) => {
-              if (!onSwitchToLogin) return;
-              event.preventDefault();
-              onSwitchToLogin();
-            }}
-            className="font-semibold text-[#B85A2D] underline-offset-4 hover:underline"
-          >
-            {labels.backToLogin}
-          </a>
-        </FieldDescription>
+        <div className="flex flex-col gap-2 text-center">
+          <FieldDescription className="text-center">
+            <a
+              href="/auth/login"
+              onClick={(event) => {
+                if (!onSwitchToLogin) return;
+                event.preventDefault();
+                onSwitchToLogin();
+              }}
+              className="font-semibold text-[#B85A2D] underline-offset-4 hover:underline"
+            >
+              {labels.backToLogin}
+            </a>
+          </FieldDescription>
+          <FieldDescription className="text-center">
+            {labels.noEmailResetHint}{" "}
+            <a
+              href={whatsappFallbackHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#2F463B] underline-offset-4 hover:underline"
+            >
+              {labels.contactWhatsappSupport}
+            </a>
+          </FieldDescription>
+        </div>
       </FieldGroup>
     </form>
   );
