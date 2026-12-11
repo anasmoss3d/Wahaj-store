@@ -89,13 +89,13 @@ export function NavbarShell({
               <Link
                 href="/"
                 aria-label={dict.storeNameFull || "Wahaj"}
-                className="group inline-flex shrink-0 items-center justify-center rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B85A2D]/30"
+                className="group inline-flex shrink-0 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B85A2D]/30"
               >
                 <span
-                  className={`relative block overflow-hidden rounded-2xl border border-[#DFD7CB] bg-[#FBF1D8] shadow-sm transition-all duration-300 group-hover:scale-105 ${
+                  className={`relative block transition-transform duration-300 group-hover:scale-105 ${
                     scrolled
-                      ? "h-11 w-[59px] sm:h-12 sm:w-[64px]"
-                      : "h-12 w-[64px] sm:h-14 sm:w-[75px]"
+                      ? "h-11 w-[58px] sm:h-12 sm:w-[63px]"
+                      : "h-12 w-[63px] sm:h-14 sm:w-[74px]"
                   }`}
                 >
                   <Image
@@ -104,7 +104,7 @@ export function NavbarShell({
                     fill
                     priority
                     sizes="80px"
-                    src="/brand/wahaj-logo.jpg"
+                    src="/brand/wahaj-logo.png"
                   />
                 </span>
               </Link>

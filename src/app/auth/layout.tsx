@@ -23,12 +23,12 @@ export default async function AuthLayout({
             <Link
               href="/"
               aria-label={dict.storeNameFull}
-              className="group inline-flex shrink-0 items-center justify-center rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B85A2D]/30"
+              className="group inline-flex shrink-0 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B85A2D]/30"
             >
-              <span className="relative block h-14 w-[75px] sm:h-16 sm:w-[86px] overflow-hidden rounded-2xl border border-[#DFD7CB] bg-[#FBF1D8] shadow-sm transition-transform duration-300 group-hover:scale-105">
+              <span className="relative block h-12 w-[63px] sm:h-14 sm:w-[74px] transition-transform duration-300 group-hover:scale-105">
                 <Image
                   alt="Wahaj"
-                  src="/brand/wahaj-logo.jpg"
+                  src="/brand/wahaj-logo.png"
                   fill
                   sizes="96px"
                   className="object-contain"
