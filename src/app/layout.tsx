@@ -65,21 +65,54 @@ const thmanyahSerif = localFont({
   display: "swap"
 });
 
+function resolveMetadataBase() {
+  const configured = process.env.APP_URL?.trim();
+  if (configured) return new URL(configured);
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return new URL(vercelProd.startsWith("http") ? vercelProd : `https://${vercelProd}`);
+  }
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
   title: {
-    default: "Wahaj | Handmade Soy Candles & Decor",
+    default: "وهج | Wahaj — شموع صويا طبيعية",
     template: "%s | Wahaj"
   },
-  description: "Handmade soy candles & luxury home pieces. Natural soy wax, cotton wicks, and rich botanical scents.",
-  metadataBase: new URL(process.env.APP_URL || "http://localhost:3000"),
+  description:
+    "شموع صويا طبيعية ١٠٠٪ بفتيل قطني نقي، مسكوبة يدوياً في دفعات صغيرة لأمسيات هادئة ودافئة.",
+  metadataBase: resolveMetadataBase(),
   icons: {
-    icon: "/brand/wahaj-icon.png?v=4",
-    apple: "/brand/wahaj-icon.png?v=4"
+    icon: [
+      { url: "/brand/wahaj-icon.png?v=5", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=5", sizes: "48x48" }
+    ],
+    shortcut: "/brand/wahaj-icon.png?v=5",
+    apple: "/brand/wahaj-icon.png?v=5"
   },
   openGraph: {
-    title: "Wahaj | Handmade Soy Candles & Decor",
-    description: "Handmade soy candles & luxury home pieces. Natural soy wax, cotton wicks, and rich botanical scents.",
-    siteName: "Wahaj"
+    type: "website",
+    url: "/",
+    title: "وهج | Wahaj — شموع صويا طبيعية",
+    description:
+      "شموع صويا طبيعية ١٠٠٪ بفتيل قطني نقي، مسكوبة يدوياً في دفعات صغيرة لأمسيات هادئة ودافئة.",
+    siteName: "وهج | Wahaj",
+    images: [
+      {
+        url: "/brand/og-wahaj.jpg?v=1",
+        width: 1200,
+        height: 630,
+        alt: "وهج | Wahaj Candles"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "وهج | Wahaj — شموع صويا طبيعية",
+    description:
+      "شموع صويا طبيعية ١٠٠٪ بفتيل قطني نقي، مسكوبة يدوياً في دفعات صغيرة لأمسيات هادئة ودافئة.",
+    images: ["/brand/og-wahaj.jpg?v=1"]
   }
 };
 
