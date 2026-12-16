@@ -9,6 +9,7 @@ import { centsToDecimal, toCents } from "@/lib/money";
 import { calculateLinePrice, canMoveOrderStatus } from "@/lib/pricing";
 import { CART_COOKIE, hashToken, readCookie } from "@/lib/sessions";
 import { notifyTelegramNewOrder } from "@/lib/notifications";
+import { getLoyaltySettings, grantOrderDeliveryStampTx } from "@/lib/loyalty";
 import { resolveShippingCents } from "@/lib/shipping";
 import { getLocale, pickLocalized } from "@/lib/i18n";
 import { getProductColorImageUrl } from "@/lib/product-images";
@@ -511,7 +512,10 @@ export async function updateOrderStatus(input: {
   note?: string | null;
   adminUserId: string;
 }) {
-  const order = await prisma.order.findUnique({ where: { id: input.orderId } });
+  const [order, loyaltySettings] = await Promise.all([
+    prisma.order.findUnique({ where: { id: input.orderId } }),
+    getLoyaltySettings()
+  ]);
   if (!order) throw new AppError("Order not found.");
   if (!canMoveOrderStatus(order.status, input.status)) {
     throw new AppError("This status transition is not allowed.");
@@ -542,6 +546,15 @@ export async function updateOrderStatus(input: {
         }
       }
     });
+    if (input.status === "DELIVERED") {
+      await grantOrderDeliveryStampTx(tx, {
+        orderId: order.id,
+        userId: order.userId,
+        orderNumber: order.orderNumber,
+        adminUserId: input.adminUserId,
+        settings: loyaltySettings
+      });
+    }
     return updated;
   });
 }

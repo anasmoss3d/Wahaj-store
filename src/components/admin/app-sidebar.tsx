@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ExternalLink,
+  Gift,
   LayoutDashboard,
   LogOut,
   Package,
@@ -62,6 +63,7 @@ interface NavItem {
     | "sizes"
     | "addons"
     | "coupons"
+    | "loyalty"
     | "reviews"
     | "settings";
   icon: LucideIcon;
@@ -151,6 +153,12 @@ const navGroups: NavGroup[] = [
         href: "/admin/coupons",
         labelKey: "coupons",
         icon: TicketPercent,
+        permission: PERMISSIONS.MARKETING_MANAGE
+      },
+      {
+        href: "/admin/loyalty",
+        labelKey: "loyalty",
+        icon: Gift,
         permission: PERMISSIONS.MARKETING_MANAGE
       },
       {

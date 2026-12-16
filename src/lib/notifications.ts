@@ -117,3 +117,37 @@ export async function notifyTelegramNewOrder(order: OrderNotification) {
     return { sent: false, reason: "network-error" as const };
   }
 }
+
+export async function notifyTelegramSecretCandleClaimed(input: {
+  customerName: string;
+  phone: string;
+  stamps: number;
+  targetStamps: number;
+}) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const [{ telegramChatId }, appUrl] = [
+    await getStoreSettings(),
+    process.env.APP_URL || "https://wahaj-store-flame.vercel.app"
+  ];
+  if (!token || !telegramChatId) return { sent: false, reason: "not-configured" as const };
+
+  const text = [
+    "🕯️ *طلب شمعة سرية — كارت ولاء وهج*",
+    `👤 العميل: ${input.customerName} — \`${input.phone}\``,
+    `✨ الأختام: ${input.stamps} / ${input.targetStamps}`,
+    "",
+    `🔗 ${appUrl}/admin/loyalty`
+  ].join("\n");
+
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: telegramChatId, text, parse_mode: "Markdown" }),
+      signal: AbortSignal.timeout(8000)
+    });
+    return { sent: response.ok };
+  } catch {
+    return { sent: false };
+  }
+}

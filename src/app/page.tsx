@@ -8,6 +8,7 @@ import { CollectionBrowser } from "@/components/storefront/collection-browser";
 import { ScentArchive } from "@/components/storefront/scent-archive";
 import { CareRitualLight } from "@/components/storefront/care-ritual-light";
 import { FaqSection } from "@/components/storefront/faq-section";
+import { LoyaltySection } from "@/components/storefront/loyalty-section";
 import { NewsletterGlow } from "@/components/storefront/newsletter-glow";
 import { prisma } from "@/lib/db";
 import { getDictionary, getLocale } from "@/lib/i18n";
@@ -86,6 +87,9 @@ export default async function HomePage() {
 
         {/* 9. FAQ Section: "Good to know" */}
         <FaqSection locale={locale} dict={dict} whatsappNumber={settings.whatsappNumber} />
+
+        {/* 9. Customer Loyalty Card (12-stamp Secret Candle Club) */}
+        <LoyaltySection locale={locale} />
 
         {/* 10. Newsletter: "Bring a little glow home." in Sage Container (Matching Reference Image 4) */}
         <NewsletterGlow locale={locale} dict={dict} />

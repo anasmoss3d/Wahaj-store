@@ -1,11 +1,13 @@
 import { logoutAction } from "@/app/actions/auth";
 import { ChangePasswordForm } from "@/components/storefront/account/change-password-form";
+import { LoyaltyCard } from "@/components/storefront/loyalty-card";
 import { StorefrontFooter } from "@/components/storefront/footer";
 import { StorefrontHeader } from "@/components/storefront/header";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { getCurrentAdmin, getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { getLoyaltySettings, getOrCreateCustomerLoyaltyCard } from "@/lib/loyalty";
 import { formatMoney } from "@/lib/money";
 import { getDictionary, getLocale } from "@/lib/i18n";
 
@@ -67,10 +69,15 @@ export default async function AccountPage() {
     );
   }
 
-  const [orders, addresses] = await Promise.all([
+  const [orders, addresses, loyaltySettings] = await Promise.all([
     prisma.order.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 10 }),
-    prisma.address.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" } })
+    prisma.address.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" } }),
+    getLoyaltySettings()
   ]);
+
+  const loyaltyCard = loyaltySettings.enabled
+    ? await getOrCreateCustomerLoyaltyCard(user.id, loyaltySettings)
+    : null;
 
   return (
     <>
@@ -87,6 +94,18 @@ export default async function AccountPage() {
             </Button>
           </form>
         </div>
+
+        {loyaltyCard ? (
+          <section className="mt-8">
+            <LoyaltyCard
+              locale={locale}
+              settings={loyaltySettings}
+              card={loyaltyCard}
+              customerName={user.name}
+              compact
+            />
+          </section>
+        ) : null}
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[320px_1fr]">
           <section className="rounded-2xl border border-[#E5DDD0] bg-white p-6 shadow-[0_16px_38px_-18px_rgba(28,25,23,0.08)] h-fit">

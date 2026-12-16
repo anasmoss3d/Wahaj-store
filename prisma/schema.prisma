@@ -59,6 +59,21 @@ enum NotificationStatus {
   SKIPPED
 }
 
+enum LoyaltyClaimStatus {
+  NONE
+  CLAIMED
+  FULFILLED
+}
+
+enum LoyaltyEventType {
+  INITIAL
+  ORDER_DELIVERED
+  ADMIN_ADJUST
+  REWARD_CLAIMED
+  REWARD_FULFILLED
+  CARD_RESET
+}
+
 model User {
   id           String            @id @default(cuid())
   name         String
@@ -75,6 +90,7 @@ model User {
   resetTokens  PasswordResetToken[]
   wishlist     WishlistItem[]
   reviews      Review[]
+  loyaltyCard  LoyaltyCard?
 
   @@index([createdAt])
 }
@@ -424,10 +440,12 @@ model Order {
   grandTotal    Decimal              @db.Decimal(10, 2)
   currency      String               @default("EGP")
   trackingHash  String
-  items         OrderItem[]
-  history       OrderStatusHistory[]
-  notifications NotificationEvent[]
-  createdAt     DateTime             @default(now())
+  items            OrderItem[]
+  history          OrderStatusHistory[]
+  notifications    NotificationEvent[]
+  loyaltyStampedAt DateTime?
+  loyaltyEvents    LoyaltyEvent[]
+  createdAt        DateTime             @default(now())
   updatedAt     DateTime             @updatedAt
 
   @@index([userId])
@@ -584,4 +602,39 @@ model NewsletterSubscriber {
   updatedAt DateTime @updatedAt
 
   @@index([active, createdAt])
+}
+
+model LoyaltyCard {
+  id              String             @id @default(cuid())
+  userId          String             @unique
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stamps          Int                @default(2)
+  targetStamps    Int?
+  claimStatus     LoyaltyClaimStatus @default(NONE)
+  claimedAt       DateTime?
+  fulfilledAt     DateTime?
+  cyclesCompleted Int                @default(0)
+  adminNote       String?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  events          LoyaltyEvent[]
+
+  @@index([claimStatus, updatedAt])
+}
+
+model LoyaltyEvent {
+  id          String           @id @default(cuid())
+  cardId      String
+  card        LoyaltyCard      @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  orderId     String?
+  order       Order?           @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  adminUserId String?
+  type        LoyaltyEventType
+  delta       Int              @default(0)
+  stampsAfter Int
+  note        String?
+  createdAt   DateTime         @default(now())
+
+  @@index([cardId, createdAt])
+  @@index([orderId])
 }

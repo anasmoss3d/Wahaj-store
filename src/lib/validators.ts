@@ -310,3 +310,31 @@ export const storeSettingsSchema = z.object({
   heroImage: z.string().max(500).optional().or(z.literal("")),
   contactEmail: z.string().email().optional().or(z.literal(""))
 });
+
+export const loyaltySettingsSchema = z.object({
+  enabled: z.boolean().default(true),
+  initialStamps: z.coerce.number().int().min(0).max(20),
+  targetStamps: z.coerce.number().int().min(2).max(24),
+  titleAr: z.string().min(2).max(120),
+  titleEn: z.string().min(2).max(120),
+  subtitleAr: z.string().min(2).max(240),
+  subtitleEn: z.string().min(2).max(240),
+  rewardTitle: z.string().min(2).max(120),
+  rewardDescAr: z.string().min(2).max(240),
+  rewardDescEn: z.string().min(2).max(240),
+  cardTheme: z.enum(["dark", "cream"]).default("dark")
+}).refine((data) => data.initialStamps < data.targetStamps, {
+  message: "Initial stamps must be less than target stamps.",
+  path: ["initialStamps"]
+});
+
+export const adminCustomerLoyaltySchema = z.object({
+  userId: idSchema,
+  stamps: z.coerce.number().int().min(0).max(24),
+  targetStamps: z
+    .union([z.coerce.number().int().min(2).max(24), z.literal(""), z.null()])
+    .optional()
+    .transform((v) => (typeof v === "number" && Number.isFinite(v) ? v : null)),
+  claimStatus: z.enum(["NONE", "CLAIMED", "FULFILLED"]).default("NONE"),
+  adminNote: z.string().max(300).optional().or(z.literal(""))
+});

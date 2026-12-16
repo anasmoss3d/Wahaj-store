@@ -248,6 +248,10 @@ export async function updateOrderStatusAction(
       adminUserId: admin.id
     });
     revalidatePath("/admin/orders");
+    revalidatePath(`/admin/orders/${value(formData, "orderId")}`);
+    revalidatePath("/admin/loyalty");
+    revalidatePath("/");
+    revalidatePath("/account");
     return { success: await msg("تم تحديث حالة الطلب.", "Order status updated.") };
   } catch (error) {
     if (error instanceof z.ZodError) return { error: error.issues[0]?.message };
