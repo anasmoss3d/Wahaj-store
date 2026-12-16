@@ -64,6 +64,9 @@ export default async function HomePage() {
       <StorefrontHeader />
 
       <main>
+        {/* 1. Customer Loyalty Card at the top of the homepage */}
+        <LoyaltySection locale={locale} />
+
         {/* 2. Hero Section: Spacious Editorial Staging (Matching Reference Image 1) */}
         <HeroSection locale={locale} dict={dict} />
 
@@ -87,9 +90,6 @@ export default async function HomePage() {
 
         {/* 9. FAQ Section: "Good to know" */}
         <FaqSection locale={locale} dict={dict} whatsappNumber={settings.whatsappNumber} />
-
-        {/* 9. Customer Loyalty Card (12-stamp Secret Candle Club) */}
-        <LoyaltySection locale={locale} />
 
         {/* 10. Newsletter: "Bring a little glow home." in Sage Container (Matching Reference Image 4) */}
         <NewsletterGlow locale={locale} dict={dict} />
