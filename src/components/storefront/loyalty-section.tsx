@@ -19,19 +19,19 @@ export async function LoyaltySection({ locale }: { locale: Locale }) {
   return (
     <section
       id="loyalty"
-      className="bg-[#F7F4EE] px-4 py-12 sm:px-6 sm:py-16 lg:px-12"
+      className="bg-[#F7F4EE] px-4 py-10 sm:px-6 sm:py-12 lg:px-12"
       aria-labelledby="loyalty-section-heading"
     >
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-6 text-center">
+      <div className="mx-auto max-w-2xl">
+        <div className="mb-5 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B85A2D]">
             {isArabic ? "نادي وهج" : "WAHAJ LOYALTY"}
           </p>
           <h2
             id="loyalty-section-heading"
-            className="font-editorial mt-2 text-3xl sm:text-4xl font-black text-[#1C1917]"
+            className="font-editorial mt-1.5 text-2xl sm:text-3xl font-black text-[#1C1917]"
           >
-            {isArabic ? "كارتك الخاص مع وهج" : "Your Wahaj Ritual Card"}
+            {isArabic ? "كارتك الخاص مع وهج" : "Your Wahaj Loyalty Card"}
           </h2>
         </div>
 
@@ -41,6 +41,7 @@ export async function LoyaltySection({ locale }: { locale: Locale }) {
           card={card}
           isGuest={!user}
           customerName={user?.name}
+          compact
         />
       </div>
     </section>

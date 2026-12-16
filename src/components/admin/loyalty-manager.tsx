@@ -56,17 +56,17 @@ function CustomerLoyaltyRowEditor({
   const statusBadge =
     claimStatus === "CLAIMED"
       ? {
-          text: isArabic ? "طلب الشمعة السرية 🕯️" : "Claimed (Send Gift)",
+          text: isArabic ? "طلب الشمعة السرية" : "Claimed (Send Gift)",
           cls: "bg-[#B85A2D]/15 text-[#B85A2D] border-[#B85A2D]/30"
         }
       : claimStatus === "FULFILLED"
         ? {
-            text: isArabic ? "تم تسليم الهدية ✓" : "Fulfilled ✓",
+            text: isArabic ? "تم تسليم الهدية" : "Fulfilled",
             cls: "bg-[#187D6D]/15 text-[#187D6D] border-[#187D6D]/30"
           }
         : stamps >= parsedTarget
           ? {
-              text: isArabic ? "مكتمل وجاهز للمطالبة ✨" : "Ready to claim ✨",
+              text: isArabic ? "مكتمل وجاهز للمطالبة" : "Ready to claim",
               cls: "bg-[#C7924D]/20 text-[#9E4A22] border-[#C7924D]/40"
             }
           : {
